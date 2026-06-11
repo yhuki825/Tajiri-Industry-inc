@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="株式会社田尻工業は、熊本県玉名郡和水町を拠点に、公共土木工事、河川・道路の災害復旧、解体・外構工事を手掛ける建設会社です。">
+    <title>株式会社田尻工業 | 熊本県和水町の土木工事・災害復旧・建設業</title>
+
+    <!-- Cloudflare Pagesでそのまま公開しやすいCDN構成 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'Inter', 'sans-serif'],
+                        display: ['Inter', 'Noto Sans JP', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#0B1220',
+                        night: '#111827',
+                        steel: '#334155',
+                        mist: '#F5F7FA',
+                        line: '#E2E8F0',
+                        brand: {
+                            blue: '#1D4ED8',
+                            cyan: '#0EA5E9',
+                            orange: '#F97316',
+                            amber: '#F59E0B'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 18px 60px rgba(15, 23, 42, 0.10)',
+                        glow: '0 22px 80px rgba(249, 115, 22, 0.22)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --header-height: 76px;
+        }
+
+        body {
+            letter-spacing: 0.02em;
+        }
+
+        .noise-layer {
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.22) 1px, transparent 0);
+            background-size: 26px 26px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #F97316, #F59E0B);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+        }
+
+        .vertical-title {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        @media (max-width: 767px) {
+            .hero-clip {
+                clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-mist text-steel font-sans antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/70 backdrop-blur-xl transition-all duration-300">
+        <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+            <a href="#top" class="group flex items-center gap-3" aria-label="株式会社田尻工業 トップへ">
+                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-blue via-brand-cyan to-brand-orange text-white shadow-glow transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 21h18M6 21V7l6-4 6 4v14M9 10h1.5M13.5 10H15M9 14h1.5M13.5 14H15M10 21v-4h4v4" />
+                    </svg>
+                </span>
+                <span>
+                    <span class="block font-display text-[10px] font-black uppercase tracking-[0.24em] text-brand-orange">Tajiri Industry</span>
+                    <span class="block text-base font-black tracking-tight text-white sm:text-lg">株式会社田尻工業</span>
+                </span>
+            </a>
+
+            <nav class="hidden items-center gap-8 md:flex" aria-label="主要ナビゲーション">
+                <a href="#concept" class="text-sm font-bold text-slate-200 transition-colors hover:text-brand-orange">理念</a>
+                <a href="#services" class="text-sm font-bold text-slate-200 transition-colors hover:text-brand-orange">事業内容</a>
+                <a href="#strengths" class="text-sm font-bold text-slate-200 transition-colors hover:text-brand-orange">強み</a>
+                <a href="#company" class="text-sm font-bold text-slate-200 transition-colors hover:text-brand-orange">会社概要</a>
+            </nav>
+
+            <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-white transition-colors hover:bg-white/10 md:hidden" type="button" aria-label="メニューを開閉する" aria-expanded="false">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink/95 px-5 py-5 shadow-2xl backdrop-blur-xl md:hidden">
+            <nav class="mx-auto flex max-w-7xl flex-col gap-1" aria-label="モバイルナビゲーション">
+                <a href="#concept" class="rounded-xl px-4 py-3 text-sm font-bold text-slate-100 transition-colors hover:bg-white/10">理念</a>
+                <a href="#services" class="rounded-xl px-4 py-3 text-sm font-bold text-slate-100 transition-colors hover:bg-white/10">事業内容</a>
+                <a href="#strengths" class="rounded-xl px-4 py-3 text-sm font-bold text-slate-100 transition-colors hover:bg-white/10">強み</a>
+                <a href="#company" class="rounded-xl px-4 py-3 text-sm font-bold text-slate-100 transition-colors hover:bg-white/10">会社概要</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero -->
+        <section class="hero-clip relative isolate min-h-screen overflow-hidden bg-ink pt-[110px] text-white sm:pt-[132px]">
+            <div class="absolute inset-0 -z-20">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85" alt="土木工事現場の重機とインフラ" class="h-full w-full object-cover opacity-38" onerror="this.style.display='none'">
+                <div class="absolute inset-0 bg-gradient-to-br from-ink via-ink/88 to-slate-900/68"></div>
+                <div class="absolute inset-0 noise-layer opacity-30"></div>
+            </div>
+            <div class="absolute -left-28 top-24 -z-10 h-72 w-72 rounded-full bg-brand-blue/35 blur-[90px]"></div>
+            <div class="absolute -right-24 bottom-20 -z-10 h-96 w-96 rounded-full bg-brand-orange/25 blur-[110px]"></div>
+
+            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pb-28 sm:px-6 lg:grid-cols-12 lg:px-8 lg:pb-36">
+                <div class="lg:col-span-7">
+                    <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-orange-100 backdrop-blur-md">
+                        <span class="h-2 w-2 rounded-full bg-brand-orange shadow-[0_0_0_6px_rgba(249,115,22,0.18)]"></span>
+                        熊本県和水町から、地域インフラを支える
+                    </div>
+
+                    <h1 class="max-w-4xl font-display text-[2.65rem] font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+                        大地を整え、<br>
+                        暮らしの未来を<br class="hidden sm:block">
+                        <span class="bg-gradient-to-r from-sky-300 via-white to-orange-300 bg-clip-text text-transparent">堅実に築く</span>
+                    </h1>
+
+                    <p class="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+                        株式会社田尻工業は、公共土木工事を中心に、道路・河川インフラの整備、災害復旧、解体・外構工事まで一貫対応する建設会社です。地域の安全と日常を守るため、確かな施工品質と迅速な機動力で現場に向き合います。
+                    </p>
+
+                    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                        <a href="#services" class="inline-flex items-center justify-center rounded-2xl bg-brand-orange px-8 py-4 text-sm font-black text-white shadow-glow transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600">
+                            事業内容を見る
+                        </a>
+                        <a href="#strengths" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-8 py-4 text-sm font-black text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/15">
+                            選ばれる理由
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative lg:col-span-5 lg:pt-20">
+                    <div class="relative rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-md">
+                        <div class="overflow-hidden rounded-[1.5rem]">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85" alt="建設工事を象徴する現場風景" class="h-[420px] w-full object-cover transition-transform duration-700 hover:scale-105" onerror="this.style.display='none'">
+                        </div>
+                        <div class="absolute -bottom-7 left-6 right-6 rounded-3xl border border-white/15 bg-ink/90 p-5 shadow-2xl backdrop-blur-xl sm:left-8 sm:right-8">
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="font-display text-3xl font-black text-white">90<span class="text-base text-brand-orange">%</span></p>
+                                    <p class="mt-1 text-[11px] font-bold text-slate-400">公共工事中心</p>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <p class="font-display text-3xl font-black text-white">24<span class="text-base text-brand-orange">h</span></p>
+                                    <p class="mt-1 text-[11px] font-bold text-slate-400">有事の初動力</p>
+                                </div>
+                                <div>
+                                    <p class="font-display text-3xl font-black text-white">Local</p>
+                                    <p class="mt-1 text-[11px] font-bold text-slate-400">地域密着</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept -->
+        <section id="concept" class="relative overflow-hidden bg-white py-24 sm:py-28">
+            <div class="absolute right-0 top-0 h-64 w-64 rounded-full bg-sky-100 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-orange-100 blur-3xl"></div>
+
+            <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+                    <div class="fade-in-section lg:col-span-5">
+                        <p class="section-label text-brand-blue">Mission & Message</p>
+                        <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-ink sm:text-5xl">
+                            社会の礎となり、<br>
+                            地域の安全を守り抜く
+                        </h2>
+                    </div>
+                    <div class="fade-in-section lg:col-span-7">
+                        <p class="text-base leading-8 text-slate-600 sm:text-lg">
+                            日々の道路、安心して暮らせる河川環境、災害時の迅速な復旧。土木工事は目立つ仕事ではありませんが、地域の暮らしを根底から支える重要な仕事です。田尻工業は、公共工事で培った厳格な品質基準をすべての現場に活かし、誠実で長く信頼される施工を追求します。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-2">
+                    <article class="fade-in-section rounded-[2rem] border border-line bg-slate-50 p-7 shadow-soft sm:p-10">
+                        <div class="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-brand-blue">
+                            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12.5l2 2 4-5M12 3l8 4v5c0 5-3.3 8.7-8 10-4.7-1.3-8-5-8-10V7l8-4z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-black tracking-tight text-ink">公共工事で磨いた、揺るぎない施工品質。</h3>
+                        <p class="mt-5 leading-8 text-slate-600">
+                            業務の大部分を占める公共土木工事では、精度、品質、安全、工程管理のすべてに高い水準が求められます。田尻工業は、その厳しい基準に応え続けることで、地域インフラを任される企業としての信頼を積み重ねてきました。
+                        </p>
+                    </article>
+
+                    <article class="fade-in-section relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-2xl sm:p-10">
+                        <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-blue/30 blur-3xl"></div>
+                        <div class="absolute -bottom-20 left-8 h-56 w-56 rounded-full bg-brand-orange/20 blur-3xl"></div>
+                        <div class="relative">
+                            <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-orange">Representative Message</p>
+                            <h3 class="mt-5 text-2xl font-black leading-snug tracking-tight">
+                                いかなる災害にも立ち向かい、地域に寄り添い続けること。
+                            </h3>
+                            <p class="mt-5 leading-8 text-slate-300">
+                                激甚化する自然災害に対して、河川や道路の復旧を一日でも早く進めることは、地域建設業に課せられた大切な使命です。公共・民間を問わず、一つひとつの現場に誠実に向き合い、皆様の暮らしを支える存在であり続けます。
+                            </p>
+                            <div class="mt-8 border-t border-white/10 pt-6">
+                                <p class="text-xs font-bold text-slate-400">株式会社田尻工業 代表取締役</p>
+                                <p class="mt-2 text-2xl font-black tracking-[0.12em] text-white">田尻 真一</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="bg-mist py-24 sm:py-28">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="fade-in-section mx-auto max-w-3xl text-center">
+                    <p class="section-label justify-center text-brand-blue before:hidden after:ml-3 after:h-[2px] after:w-7 after:rounded-full after:bg-gradient-to-r after:from-brand-orange after:to-brand-amber after:content-['']">Our Services</p>
+                    <h2 class="mt-5 text-3xl font-black tracking-tight text-ink sm:text-5xl">地域を支える施工領域</h2>
+                    <p class="mt-5 text-base leading-8 text-slate-600">
+                        公共インフラの整備から民間敷地内の施工まで、現場条件を的確に読み取り、<br>安全性と完成品質を両立した工事をおこないます。
+                    </p>
+                </div>
+
+                <div class="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+                    <article class="fade-in-section group overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=900&q=85" alt="道路や橋梁などの土木工事" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+                            <span class="absolute bottom-5 left-5 rounded-full bg-brand-blue px-4 py-2 text-xs font-black uppercase tracking-widest text-white">Civil Engineering</span>
+                        </div>
+                        <div class="p-7">
+                            <h3 class="text-xl font-black text-ink">土木工事全般</h3>
+                            <p class="mt-4 text-sm leading-7 text-slate-600">
+                                道路整備、舗装、橋梁、堤防、ライフライン関連工事など、地域の生活基盤を形づくる公共土木工事に幅広く対応します。
+                            </p>
+                            <div class="mt-6 grid gap-3 border-t border-line pt-5 text-sm font-bold text-slate-600">
+                                <p>道路整備・補修・舗装</p>
+                                <p>河川インフラ補強・護岸整備</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="fade-in-section group overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="slixed-road-construction-4747950.jpg" alt="災害復旧や道路補修のイメージ" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+                            <span class="absolute bottom-5 left-5 rounded-full bg-red-600 px-4 py-2 text-xs font-black uppercase tracking-widest text-white">Recovery</span>
+                        </div>
+                        <div class="p-7">
+                            <h3 class="text-xl font-black text-ink">河川・道路災害復旧</h3>
+                            <p class="mt-4 text-sm leading-7 text-slate-600">
+                                台風や大雨による土砂崩れ、道路損傷、河川被害などに対し、地域密着の機動力を活かして迅速な復旧を支援します。
+                            </p>
+                            <div class="mt-6 grid gap-3 border-t border-line pt-5 text-sm font-bold text-slate-600">
+                                <p>土砂撤去・応急復旧</p>
+                                <p>堤防補強・河川復旧工事</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="fade-in-section group overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-line transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl md:col-span-2 lg:col-span-1">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85" alt="外構工事や民間工事の現場" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+                            <span class="absolute bottom-5 left-5 rounded-full bg-brand-orange px-4 py-2 text-xs font-black uppercase tracking-widest text-white">Private Works</span>
+                        </div>
+                        <div class="p-7">
+                            <h3 class="text-xl font-black text-ink">解体・外構・民間工事</h3>
+                            <p class="mt-4 text-sm leading-7 text-slate-600">
+                                老朽建物の解体、宅地造成、舗装、フェンス、カーポートなど、民間のお客様のご要望にも丁寧に対応します。
+                            </p>
+                            <div class="mt-6 grid gap-3 border-t border-line pt-5 text-sm font-bold text-slate-600">
+                                <p>建物・構造物の安全解体</p>
+                                <p>宅地造成・外構整備</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strengths -->
+        <section id="strengths" class="relative overflow-hidden bg-ink py-24 text-white sm:py-28">
+            <div class="absolute inset-0 noise-layer opacity-10"></div>
+            <div class="absolute -left-28 top-28 h-72 w-72 rounded-full bg-brand-blue/30 blur-[100px]"></div>
+            <div class="absolute -right-28 bottom-16 h-96 w-96 rounded-full bg-brand-orange/20 blur-[120px]"></div>
+
+            <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+                <div class="fade-in-section lg:col-span-6">
+                    <p class="section-label text-brand-orange">Our Strengths</p>
+                    <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+                        なぜ、田尻工業が<br>
+                        選ばれ続けるのか。
+                    </h2>
+                    <p class="mt-6 leading-8 text-slate-300">
+                        公共工事で求められる精密な管理能力と、地域事業者ならではの迅速な対応力。その両方を備えていることが、田尻工業の大きな強みです。
+                    </p>
+
+                    <div class="mt-10 space-y-5">
+                        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+                            <h3 class="text-lg font-black text-white">行政基準に応える品質管理</h3>
+                            <p class="mt-3 text-sm leading-7 text-slate-400">公共工事で培った安全管理、工程管理、施工品質を民間案件にも適用し、長期的に安心できる仕上がりを目指します。</p>
+                        </div>
+                        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+                            <h3 class="text-lg font-black text-white">災害時に力を発揮する機動力</h3>
+                            <p class="mt-3 text-sm leading-7 text-slate-400">地元の道路事情や地形を熟知しているからこそ、有事の際にも現場状況を素早く把握し、復旧へ向けて動き出せます。</p>
+                        </div>
+                        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+                            <h3 class="text-lg font-black text-white">地域に根差した柔軟な提案</h3>
+                            <p class="mt-3 text-sm leading-7 text-slate-400">和水町を中心に、周辺地域の気候、地質、暮らしに合わせた施工方法を提案し、地域に適した工事を実現します。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-section lg:col-span-6">
+                    <div class="relative mx-auto max-w-lg rounded-[2.25rem] border border-white/10 bg-slate-950/70 p-8 shadow-2xl backdrop-blur-xl sm:p-10">
+                        <div class="absolute -right-5 -top-5 grid h-20 w-20 place-items-center rounded-3xl bg-brand-orange font-display text-2xl font-black text-white shadow-glow rotate-6">90%</div>
+                        <p class="text-center text-xs font-black uppercase tracking-[0.24em] text-slate-500">Public Works Ratio</p>
+                        <div class="relative mx-auto mt-9 h-60 w-60">
+                            <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90">
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" />
+                                <circle cx="60" cy="60" r="48" fill="none" stroke="url(#ratioGradient)" stroke-width="12" stroke-linecap="round" stroke-dasharray="271 302" />
+                                <defs>
+                                    <linearGradient id="ratioGradient" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#F97316" />
+                                        <stop offset="100%" stop-color="#0EA5E9" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 grid place-items-center text-center">
+                                <div>
+                                    <p class="font-display text-6xl font-black text-white">90<span class="text-2xl text-brand-orange">%</span></p>
+                                    <p class="mt-2 text-xs font-black uppercase tracking-[0.2em] text-slate-400">公共工事</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-9 space-y-4">
+                            <div class="flex items-center justify-between rounded-2xl bg-white/[0.06] px-5 py-4">
+                                <span class="text-sm font-bold text-slate-300">公共工事・災害復旧</span>
+                                <span class="font-display text-lg font-black text-white">9割</span>
+                            </div>
+                            <div class="flex items-center justify-between rounded-2xl bg-white/[0.06] px-5 py-4">
+                                <span class="text-sm font-bold text-slate-300">民間工事・その他</span>
+                                <span class="font-display text-lg font-black text-white">1割</span>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-center text-xs leading-6 text-slate-500">公共工事の比率は、会社の特色を示すデザイン上の表現です。掲載情報は必要に応じて調整してください。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company -->
+        <section id="company" class="bg-white py-24 sm:py-28">
+            <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+                <div class="fade-in-section mx-auto max-w-3xl text-center">
+                    <p class="section-label justify-center text-brand-blue before:hidden after:ml-3 after:h-[2px] after:w-7 after:rounded-full after:bg-gradient-to-r after:from-brand-orange after:to-brand-amber after:content-['']">Company Profile</p>
+                    <h2 class="mt-5 text-3xl font-black tracking-tight text-ink sm:text-5xl">会社概要</h2>
+                </div>
+
+                <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <div class="fade-in-section rounded-[2rem] border border-line bg-slate-50 p-6 shadow-soft sm:p-10 lg:col-span-7">
+                        <dl class="divide-y divide-line">
+                            <div class="grid gap-2 py-5 sm:grid-cols-4 sm:gap-6">
+                                <dt class="text-sm font-black text-ink">会社名</dt>
+                                <dd class="text-sm font-bold text-slate-700 sm:col-span-3">株式会社田尻工業</dd>
+                            </div>
+                            <div class="grid gap-2 py-5 sm:grid-cols-4 sm:gap-6">
+                                <dt class="text-sm font-black text-ink">代表者</dt>
+                                <dd class="text-sm font-bold text-slate-700 sm:col-span-3">代表取締役　田尻 真一</dd>
+                            </div>
+                            <div class="grid gap-2 py-5 sm:grid-cols-4 sm:gap-6">
+                                <dt class="text-sm font-black text-ink">所在地</dt>
+                                <dd class="text-sm leading-7 text-slate-700 sm:col-span-3">
+                                    <span class="block font-bold">〒865-0124</span>
+                                    <span class="block">熊本県玉名郡和水町原口111-2</span>
+                                </dd>
+                            </div>
+                            <div class="grid gap-2 py-5 sm:grid-cols-4 sm:gap-6">
+                                <dt class="text-sm font-black text-ink">事業内容</dt>
+                                <dd class="space-y-2 text-sm leading-7 text-slate-700 sm:col-span-3">
+                                    <p>建設業（土木工事全般 / 公共工事・民間工事）</p>
+                                    <p>河川工事・道路工事（災害復旧工事）</p>
+                                    <p>解体工事・外構工事など</p>
+                                </dd>
+                            </div>
+                            <div class="grid gap-2 py-5 sm:grid-cols-4 sm:gap-6">
+                                <!--
+                                <dt class="text-sm font-black text-ink">許可番号等</dt>
+                                <dd class="text-sm leading-7 text-slate-700 sm:col-span-3">    
+                                    <p>熊本県知事 許可（一般・特）各号</p>
+                                    <p class="mt-1 text-xs text-slate-400">※詳細な許可区分は、正式情報に合わせて差し替えてください。</p>
+                                    -->
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <aside class="fade-in-section relative overflow-hidden rounded-[2rem] bg-ink text-white shadow-2xl lg:col-span-5">
+                        <div class="absolute inset-0 noise-layer opacity-10"></div>
+                        <div class="relative p-8 sm:p-10">
+                            <p class="text-xs font-black uppercase tracking-[0.24em] text-brand-orange">Access</p>
+                            <h3 class="mt-4 text-2xl font-black tracking-tight">熊本県玉名郡和水町</h3>
+                            <p class="mt-4 text-sm leading-7 text-slate-300">
+                                九州中央部に位置する和水町を拠点に、熊本県内の道路・河川インフラ整備、災害復旧、民間工事へ柔軟に対応します。
+                            </p>
+                        </div>
+                        <div class="relative h-64 overflow-hidden border-t border-white/10 bg-slate-950">
+                            <div class="absolute inset-0 opacity-25" style="background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px); background-size: 34px 34px;"></div>
+                            <div class="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-orange/60 bg-brand-orange/10"></div>
+                            <div class="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-orange shadow-glow"></div>
+                            <div class="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-ink/85 px-5 py-4 text-center text-xs font-bold text-slate-200 backdrop-blur-md">
+                                〒865-0124 熊本県玉名郡和水町原口111-2
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-ink py-12 text-slate-400">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-5 sm:px-6 md:flex-row lg:px-8">
+            <a href="#top" class="flex items-center gap-3" aria-label="トップへ戻る">
+                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-brand-blue text-white">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M3 21h18M6 21V7l6-4 6 4v14M10 21v-4h4v4" />
+                    </svg>
+                </span>
+                <span>
+                    <span class="block text-[10px] font-black uppercase tracking-[0.24em] text-brand-orange">Tajiri Industry</span>
+                    <span class="block text-sm font-black text-white">株式会社田尻工業</span>
+                </span>
+            </a>
+
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-bold" aria-label="フッターナビゲーション">
+                <a href="#concept" class="transition-colors hover:text-white">理念</a>
+                <a href="#services" class="transition-colors hover:text-white">事業内容</a>
+                <a href="#strengths" class="transition-colors hover:text-white">強み</a>
+                <a href="#company" class="transition-colors hover:text-white">会社概要</a>
+            </nav>
+
+            <p class="text-center text-[11px] text-slate-500 md:text-right">&copy; 2026 株式会社田尻工業. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const header = document.getElementById('site-header');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.classList.add('bg-ink/92', 'shadow-2xl');
+                header.classList.remove('bg-ink/70');
+            } else {
+                header.classList.remove('bg-ink/92', 'shadow-2xl');
+                header.classList.add('bg-ink/70');
+            }
+        });
+
+        const faders = document.querySelectorAll('.fade-in-section');
+        const appearOptions = {
+            threshold: 0.14,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+</body>
+</html>
